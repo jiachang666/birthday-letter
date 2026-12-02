@@ -1,0 +1,291 @@
+/* Chapter layout shares the original photos, dialogs, typography and controls. */
+[hidden] { display: none !important; }
+.birthday-experience { height: 100dvh; min-height: 360px; display: flex; flex-direction: column; overflow: hidden; transition: background .6s, color .6s; }
+.birthday-experience .site-header { flex: 0 0 88px; height: 88px; min-height: 0; }
+.journey-heading { text-align: center; color: #747b68; font-family: var(--serif); font-size: 12px; letter-spacing: 2px; }
+.journey-heading small { display: block; margin-top: 6px; font: 6px Georgia, serif; letter-spacing: 2px; color: #a0a18e; }
+#birthday-journey { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.scene-stage { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbc8b6 transparent; }
+.scene-panel { min-height: 100%; }
+.scene-panel h1:focus, .scene-panel h2:focus { outline: none; }
+.scene-enter { animation: scene-arrive .65s ease both; }
+.scene-navigation { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 78px; flex: 0 0 78px; border-top: 1px solid var(--line); }
+.scene-back, .scene-next { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 13px 0; min-width: 140px; font-size: 11px; background: transparent; letter-spacing: .7px; }
+.scene-back { justify-content: flex-start; color: #777e6a; }
+.scene-back > span { font: 20px Georgia, serif; }
+.scene-next { justify-content: flex-end; color: var(--red); }
+.scene-next > svg { width: 17px; height: 17px; }
+.scene-back:disabled, .scene-next:disabled { opacity: .4; }
+.scene-steps { display: flex; align-items: center; gap: 18px; }
+.scene-step { position: relative; padding: 10px 6px; min-width: 40px; background: transparent; color: #aaa999; }
+.scene-step > span { display: block; font: 11px Georgia, serif; letter-spacing: 1px; }
+.scene-step > small { display: block; margin-top: 5px; font-size: 8px; letter-spacing: 1px; }
+.scene-step[aria-current] { color: var(--red); }
+.scene-step[aria-current]::after { content: ""; position: absolute; bottom: 2px; left: calc(50% - 2px); height: 3px; width: 3px; border-radius: 50%; background: currentColor; }
+.scene-step.is-visited { color: #747e65; }
+.scene-step:disabled { opacity: .45; }
+.birthday-experience .site-footer { min-height: 43px; flex: 0 0 43px; padding: 0; gap: 20px; align-items: center; flex-direction: row; }
+.birthday-experience .footer-message { font-size: 11px; color: #8a8d7a; }
+.birthday-experience .footer-signature { display: none; }
+.birthday-experience .preview-customize { font-size: 9px; min-height: 35px; }
+
+/* Act one: the candle-lit opening. */
+.is-candle-scene { background: #19231f; color: #f6eddb; --line: #e6d7b922; }
+.is-candle-scene .site-header { border-color: #e6d7b91f; }
+.is-candle-scene .brand-flower { color: #d6b797; }
+.is-candle-scene .brand small { color: #b7b5a0; }
+.is-candle-scene .journey-heading { color: #e0cfb3; }
+.is-candle-scene .journey-heading small { color: #8e9a88; }
+.is-candle-scene .music-toggle { border-color: #e6d7b938; color: #d8d5bf; }
+.is-candle-scene .scene-next, .is-candle-scene .scene-step[aria-current] { color: #e0c29e; }
+.is-candle-scene .scene-back, .is-candle-scene .scene-step, .is-candle-scene .preview-customize, .is-candle-scene .footer-message { color: #a9b09c; }
+.is-candle-scene .music-indicator { background: #b5ba9c; }
+.is-candle-scene .music-toggle[aria-pressed=true] .music-indicator { background: #e0c29e; }
+.birthday-experience .wish-section { position: relative; border: none; min-height: 100%; background: radial-gradient(ellipse at 50% 48%, #34403370, transparent 63%); overflow: hidden; }
+.birthday-experience .wish-section::before, .birthday-experience .wish-section::after { display: none; }
+.candle-stars { position: absolute; inset: 0; opacity: .5; pointer-events: none; background-image: radial-gradient(circle at 12% 18%, #e6d2ae 0 1px, transparent 2px), radial-gradient(circle at 75% 24%, #e6d2ae 0 1px, transparent 2px), radial-gradient(circle at 89% 72%, #e6d2ae 0 1px, transparent 2px), radial-gradient(circle at 24% 76%, #e6d2ae 0 1px, transparent 2px), radial-gradient(circle at 38% 9%, #e6d2ae70 0 1px, transparent 2px); }
+.birthday-experience .wish-inner { min-height: 100%; padding-top: 21px; padding-bottom: 23px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.birthday-experience .wish-inner > .eyebrow { font-size: 8px; letter-spacing: 2.6px; color: #b9bd9f; margin-bottom: 15px; }
+.birthday-experience .birthday-title { color: #ead6bc; font: italic 70px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -2px; text-shadow: 0 0 40px #e1bc871a; }
+.birthday-title > span { display: block; font: 17px/1.8 var(--serif); letter-spacing: 7px; color: #ddd7c0; margin: 17px 0 0 7px; }
+.birthday-experience .wish-description { color: #aab29e; font-size: 11px; line-height: 1.9; margin-top: 16px; }
+.birthday-experience .cake-button { flex: 0 0 auto; width: 500px; max-width: 100%; height: 300px; margin: 2px auto 0; background: transparent; }
+#cake-particles { display: none; width: 100%; height: 100%; pointer-events: none; }
+.has-particle-cake #cake-particles { display: block; }
+.cake-fallback { position: absolute; width: 250px; height: 225px; left: calc(50% - 125px); top: 38px; }
+.has-particle-cake .cake-fallback { display: none; }
+.blow-controls { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+.microphone-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 43px; padding: 11px 22px; border: 1px solid #cdbb9870; border-radius: 3px; background: #f4e4c608; color: #e3d6ba; font-size: 11px; letter-spacing: 1px; transition: background .2s; }
+.microphone-button:hover { background: #f4e4c616; }
+.microphone-button svg { width: 16px; height: 16px; }
+.blow-alternative { font-size: 9px; color: #8f9c87; letter-spacing: 1px; }
+.birthday-experience .candle-hint { font-size: 12px; letter-spacing: 1px; color: #9aab90; margin-top: 23px; }
+.microphone-feedback { width: min(280px,100%); text-align: center; min-height: 80px; }
+#microphone-status { display: block; color: #d5d8bb; font-size: 11px; line-height: 1.8; }
+.blow-meter { height: 4px; border-radius: 3px; background: #d9d5ad20; margin: 16px auto 11px; width: 210px; overflow: hidden; }
+#blow-meter-fill { display: block; height: 100%; width: 0; background: #d8b881; border-radius: inherit; transition: width .08s linear; }
+.microphone-feedback .text-button { color: #aab39c; font-size: 9px; text-decoration-color: #9f9e784f; }
+.birthday-experience .wish-result { margin-top: 0; }
+.birthday-experience .wish-result > .handwriting { color: #e3c49d; font-size: 25px; margin-bottom: 5px; }
+.birthday-experience .wish-result > p:nth-child(2) { color: #b3b99f; font-size: 11px; }
+.birthday-experience .wish-result > .button { margin-top: 14px; min-height: 42px; padding: 11px 18px; background: #d4b99a; border-color: #d4b99a; color: #28382a; font-size: 11px; }
+/* The remaining acts keep the tactile paper style. */
+.birthday-experience .hero { min-height: 100%; padding-top: 22px; padding-bottom: 20px; }
+.birthday-experience .hero h1 { font-size: clamp(48px,5.2vw,71px); }
+.birthday-experience .hero-collage { height: 490px; }
+.birthday-experience .hero-copy > .eyebrow { margin-bottom: 24px; }
+.birthday-experience .hero-description { margin-top: 22px; }
+.birthday-experience .hero-bottom { margin-top: 24px; gap: 13px; }
+.birthday-experience .hero .hero-photo { top: 55px; }
+.birthday-experience .hero .small-photo { top: 260px; }
+.birthday-experience .hero .collage-note { top: 0; }
+.birthday-experience .hero .collage-flower { top: 18px; }
+.birthday-experience .hero .collage-spark { top: 377px; }
+.birthday-experience .hero .round-stamp { top: 143px; }
+.birthday-experience .hero .secret-heart { bottom: -2px; }
+.birthday-experience .moments-section, .birthday-experience .gifts-section { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 36px; padding-bottom: 35px; }
+.birthday-experience .section-heading { margin-bottom: 32px; }
+.birthday-experience .section-heading h2 { font-size: 34px; line-height: 1.65; }
+.birthday-experience .memory-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; margin-top: 0; padding-top: 11px; padding-bottom: 15px; }
+.birthday-experience .memory-card { padding: 9px 9px 17px; }
+.birthday-experience .memory-card img { aspect-ratio: .83; height: auto; }
+.birthday-experience .memory-card:nth-child(2n) { margin-top: 19px; transform: rotate(2deg); }
+.birthday-experience .memory-card:nth-child(3) { transform: rotate(-2deg); }
+.birthday-experience .memory-card:nth-child(4) { transform: rotate(1deg); }
+.birthday-experience .memory-card:hover { transform: translateY(-6px) rotate(0); }
+.birthday-experience .memory-tag { font-size: 6px; letter-spacing: .8px; margin: 16px 3px 9px; min-height: 15px; }
+.birthday-experience .memory-caption { font-size: 13px; padding-inline: 3px; align-items: start; }
+.birthday-experience .memory-caption > svg { width: 12px; height: 12px; margin-top: 4px; }
+.birthday-experience .album-footnote { margin-top: 26px; font-size: 12px; }
+.birthday-experience .gifts-section .section-heading { margin-bottom: 31px; }
+.birthday-experience .gift-card { --box: #cea19a; --box-side: #bc8a82; --ribbon: #f3dfc5; min-height: 318px; }
+.birthday-experience .gift-green { --box: #9cab8d; --box-side: #819374; --ribbon: #ece7cd; }
+.birthday-experience .gift-yellow { --box: #d9c28d; --box-side: #c0a975; --ribbon: #aa7461; }
+.birthday-experience .present-illustration { position: relative; width: 150px; height: 145px; color: #775c48; transform: rotate(-4deg); }
+.present-body { position: absolute; left: 19px; top: 61px; width: 111px; height: 72px; background: linear-gradient(90deg,var(--box),var(--box) 82%,var(--box-side) 82%); border-radius: 1px 1px 3px 3px; box-shadow: inset 0 3px 3px #3e281515; }
+.present-body > i { position: absolute; height: 100%; width: 21px; left: 39px; background: var(--ribbon); opacity: .95; }
+.present-lid { position: absolute; left: 13px; top: 46px; width: 123px; height: 20px; background: var(--box); border: 1px solid #9d82632b; border-radius: 2px; box-shadow: 0 3px 4px #54382520; transform-origin: 30% 50%; transition: transform .65s cubic-bezier(.25,.7,.25,1),opacity .6s; z-index: 2; }
+.present-lid > i { position: absolute; width: 22px; height: 100%; top: 0; left: 44px; background: var(--ribbon); }
+.present-lid > b { position: absolute; width: 39px; height: 27px; border: 7px solid var(--ribbon); bottom: 18px; box-shadow: inset 0 0 0 1px #6b563210; }
+.present-lid .bow-left { left: 24px; transform: rotate(17deg); border-radius: 70% 60% 0 70%; }
+.present-lid .bow-right { left: 55px; transform: rotate(-17deg); border-radius: 60% 70% 70% 0; }
+.present-tag { position: absolute; right: 0; top: 87px; width: 41px; background: #fff8e7; font: italic 9px/20px Georgia,serif; transform: rotate(14deg); box-shadow: 1px 2px 3px #44352215; }
+.present-tag::before { content: ""; position: absolute; left: -7px; top: -8px; width: 15px; height: 15px; border-top: 1px solid #8b765d88; transform: rotate(44deg); }
+.present-shadow { position: absolute; left: 14px; right: 6px; height: 13px; bottom: 0; border-radius: 50%; background: #574a3020; filter: blur(5px); }
+.is-unwrapping .present-lid, [data-opened=true] .present-lid { transform: translate(-9px,-52px) rotate(-18deg); opacity: 0; }
+.is-unwrapping .present-body { box-shadow: 0 -12px 30px #f9edd599, inset 0 3px 3px #3e281515; }
+[data-opened=true] .present-tag { background: #faf6d7; }
+[data-opened=true] .present-tag::after { content: "♡"; position: absolute; inset: 0; background: #faf6d7; color: #9e6253; font-size: 13px; }
+.gift-dialog[data-gift-kind="0"] { background: #f5eae1; }
+.gift-dialog[data-gift-kind="1"] { background: #edf0df; }
+.gift-dialog[data-gift-kind="1"] .gift-dialog-end { padding: 17px 5px; border: 1px dashed #a2ac83; color: #74815e; font-size: 13px; }
+.gift-dialog[data-gift-kind="2"] { background: #f8efdb; }
+.gift-dialog-photo { display: block; width: auto; max-width: min(100%, 220px); height: 190px; object-fit: contain; margin: 22px auto 0; padding: 7px; background: #fffcf2; box-shadow: 2px 6px 18px #4f42231c; transform: rotate(-2deg); }
+.gift-dialog-photo[hidden], .gift-dialog-flower[hidden] { display: none; }
+.gift-dialog:has(.gift-dialog-photo:not([hidden])) > h2 { margin-top: 24px; }
+.finale-section { min-height: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; padding-block: 35px; }
+.finale-copy > .eyebrow { margin-bottom: 26px; }
+.finale-copy > h2 { font-size: 63px; line-height: 1.5; letter-spacing: 1px; }
+.finale-description { color: #808571; font-size: 12px; line-height: 2.2; margin-top: 22px; }
+.finale-copy > .button { margin-top: 28px; }
+.finale-postscript { font-size: 16px; margin-top: 20px; color: #929781; }
+.finale-keepsake { position: relative; height: 420px; background: transparent; border: none; }
+.letter-envelope { position: absolute; top: 103px; left: 30px; width: 350px; height: 225px; background: #dfd2b6; transform: rotate(-8deg); box-shadow: 3px 13px 25px #4f422316; }
+.envelope-letter { position: absolute; inset: -40px 20px 20px; padding: 32px 23px; background: #fffcf2; font: 12px/1.9 Georgia,serif; color: #8d9279; text-align: left; box-shadow: 0 0 5px #322b1410; transform: rotate(3deg); transition: transform .4s; }
+.envelope-letter > i { display: block; font-size: 25px; margin-top: 12px; color: #9d6651; }
+.envelope-letter > svg { width: 25px; height: 25px; color: #b3826c; margin-top: 18px; }
+.envelope-front { position: absolute; inset: 0; background: linear-gradient(32deg,#e7dac0 49%,transparent 50%),linear-gradient(-32deg,#eaddc4 49%,transparent 50%); }
+.envelope-front::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 100%,50% 31%,100% 100%); background: #e8d9b9; }
+.envelope-seal { position: absolute; top: 103px; left: calc(50% - 23px); height: 46px; width: 46px; border-radius: 50%; background: #a14e3e; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #efd8b8; border: 3px double #c08665; box-shadow: 1px 2px 4px #6e37261f; }
+.finale-keepsake:hover .envelope-letter { transform: rotate(3deg) translateY(-12px); }
+.finale-note { position: absolute; bottom: 20px; right: 48px; font-size: 19px; color: #8b927a; transform: rotate(-7deg); }
+@keyframes scene-arrive { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1100px) {
+  .birthday-experience .hero-collage { height: 440px; }
+  .birthday-experience .hero .hero-photo { top: 55px; }
+  .birthday-experience .hero .small-photo { top: 247px; }
+  .birthday-experience .hero .collage-spark { top: 345px; }
+  .birthday-experience .section-heading h2 { font-size: 30px; }
+  .birthday-experience .memory-grid { gap: 14px; }
+  .birthday-experience .memory-caption { font-size: 12px; }
+  .birthday-experience .memory-tag { font-size: 5px; }
+  .finale-copy > h2 { font-size: 51px; }
+  .letter-envelope { width: 300px; height: 205px; left: 0; }
+  .envelope-seal { top: 93px; }
+}
+@media (max-width: 800px) {
+  .journey-heading { font-size: 11px; letter-spacing: 1px; }
+  .journey-heading small { font-size: 5px; letter-spacing: 1.1px; }
+  .scene-navigation { gap: 10px; min-height: 75px; flex-basis: 75px; }
+  .scene-back, .scene-next { min-width: 112px; font-size: 10px; gap: 7px; }
+  .scene-steps { gap: 7px; }
+  .scene-step { min-width: 30px; padding-inline: 4px; }
+  .birthday-experience .hero h1 { font-size: 46px; }
+  .birthday-experience .hero-collage { height: 405px; }
+  .birthday-experience .hero .small-photo { top: 243px; }
+  .birthday-experience .hero .collage-spark { top: 312px; }
+  .birthday-experience .hero .hero-photo { top: 63px; }
+  .birthday-experience .hero .collage-note { top: 21px; }
+  .birthday-experience .hero .round-stamp { top: 153px; }
+  .birthday-experience .memory-grid { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 18px 10px 24px; margin-inline: -10px; gap: 21px; }
+  .birthday-experience .memory-card { flex: 0 0 29%; scroll-snap-align: center; }
+  .birthday-experience .memory-card img { aspect-ratio: .9; }
+  .birthday-experience .memory-tag { font-size: 6px; }
+  .birthday-experience .gifts-grid { gap: 14px; }
+  .finale-section { gap: 15px; }
+  .finale-copy > h2 { font-size: 42px; }
+  .letter-envelope { width: 255px; height: 185px; top: 120px; left: 10px; }
+  .envelope-letter { font-size: 10px; padding: 20px 16px; }
+  .envelope-letter > i { font-size: 20px; }
+  .envelope-seal { top: 83px; }
+  .finale-note { right: 8px; font-size: 16px; bottom: 44px; }
+}
+@media (max-width: 600px) {
+  .birthday-experience .site-header { height: 70px; flex-basis: 70px; gap: 10px; }
+  .birthday-experience .brand-flower { width: 25px; height: 25px; }
+  .birthday-experience .brand > span { font-size: 16px; }
+  .birthday-experience .brand small { font-size: 5px; letter-spacing: 1px; }
+  .journey-heading { display: none; }
+  .birthday-experience .music-toggle { font-size: 9px; padding: 9px 11px; }
+  .scene-navigation { flex-wrap: wrap; min-height: 89px; flex-basis: 89px; padding-top: 0; padding-bottom: 8px; row-gap: 0; position: relative; }
+  .scene-steps { order: -1; width: 100%; justify-content: center; gap: 18px; height: 35px; }
+  .scene-step { min-width: 24px; padding: 7px 4px; display: flex; align-items: center; gap: 4px; }
+  .scene-step > span { font-size: 8px; letter-spacing: 0; }
+  .scene-step > small { margin: 0; font-size: 8px; letter-spacing: 0; }
+  .scene-step[aria-current]::after { height: 2px; width: 12px; bottom: 0; left: calc(50% - 6px); border-radius: 0; }
+  .scene-back, .scene-next { min-width: 0; min-height: 39px; font-size: 10px; padding: 8px 0; }
+  .scene-next { max-width: 70%; }
+  .scene-next svg { height: 15px; width: 15px; }
+  .birthday-experience .site-footer { flex-basis: 35px; min-height: 35px; gap: 8px; }
+  .birthday-experience .footer-message { font-size: 8px; }
+  .birthday-experience .preview-customize { font-size: 8px; min-height: 32px; gap: 5px; }
+  .birthday-experience .preview-customize > svg { width: 12px; height: 12px; margin: 0; }
+  .birthday-experience .preview-customize .demo-dot { width: 3px; height: 3px; }
+  .birthday-experience .wish-inner { padding-top: 29px; padding-bottom: 25px; }
+  .birthday-experience .wish-inner > .eyebrow { font-size: 6px; letter-spacing: 1.6px; margin-bottom: 19px; }
+  .birthday-experience .birthday-title { font-size: 48px; letter-spacing: -2px; }
+  .birthday-title > span { font-size: 14px; letter-spacing: 5px; margin-top: 13px; }
+  .birthday-experience .wish-description { margin-top: 16px; font-size: 10px; line-height: 2; }
+  .birthday-experience .cake-button { width: calc(100% + 28px); max-width: none; height: 251px; margin-top: 4px; margin-left: -14px; margin-right: -14px; }
+  .microphone-button { min-height: 42px; padding: 11px 18px; font-size: 10px; }
+  .blow-alternative { font-size: 8px; }
+  .birthday-experience .candle-hint { font-size: 10px; margin-top: 21px; }
+  .birthday-experience .wish-result > .handwriting { font-size: 22px; }
+  .birthday-experience .wish-result > p:nth-child(2) { font-size: 10px; }
+  .birthday-experience .wish-result > .button { font-size: 10px; }
+  .birthday-experience .hero { padding-top: 31px; padding-bottom: 25px; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+  .birthday-experience .hero-copy { width: 100%; }
+  .birthday-experience .hero-copy > .eyebrow { margin-bottom: 17px; font-size: 7px; }
+  .birthday-experience .hero h1 { font-size: 48px; line-height: 1.35; }
+  .birthday-experience .hero-description { font-size: 11px; line-height: 1.9; margin-top: 19px; }
+  .birthday-experience .hero-copy > .button { min-height: 45px; padding-block: 11px; margin-top: 20px; }
+  .birthday-experience .hero-postscript { margin-top: 10px; font-size: 8px; }
+  .birthday-experience .hero-bottom { display: none; }
+  .birthday-experience .hero-collage { height: 315px; width: 295px; max-width: 100%; margin-top: 21px; flex-shrink: 0; }
+  .birthday-experience .hero .hero-photo { top: 43px; width: 209px; left: 12px; }
+  .birthday-experience .hero-photo img { height: 165px; }
+  .birthday-experience .hero-photo .photo-caption { font-size: 11px; margin-top: 12px; }
+  .birthday-experience .hero .small-photo { width: 122px; top: 181px; right: 4px; }
+  .birthday-experience .small-photo img { height: 83px; }
+  .birthday-experience .small-photo .photo-caption { font-size: 10px; }
+  .birthday-experience .hero .collage-note { top: 0; left: 23px; font-size: 11px; }
+  .birthday-experience .hero .collage-flower { width: 44px; height: 44px; right: 6px; top: 13px; }
+  .birthday-experience .hero .round-stamp { width: 57px; height: 57px; right: 0; top: 87px; font-size: 4px; }
+  .birthday-experience .round-stamp b { font-size: 11px; }
+  .birthday-experience .hero .secret-heart { right: 108px; bottom: -8px; }
+  .birthday-experience .hero .collage-spark { top: 264px; width: 23px; height: 23px; }
+  .birthday-experience .moments-section, .birthday-experience .gifts-section { padding-top: 31px; padding-bottom: 30px; justify-content: center; }
+  .birthday-experience .section-heading { margin-bottom: 19px; }
+  .birthday-experience .section-heading .eyebrow { font-size: 7px; margin-bottom: 14px; }
+  .birthday-experience .section-heading h2 { font-size: 26px; line-height: 1.65; }
+  .birthday-experience .section-aside { font-size: 10px; margin-top: 14px; }
+  .birthday-experience .section-aside > span { font-size: 8px; }
+  .birthday-experience .memory-grid { margin-top: 1px; padding-top: 14px; gap: 20px; }
+  .birthday-experience .memory-card { flex-basis: 77%; padding: 10px 10px 16px; }
+  .birthday-experience .memory-card img { aspect-ratio: 1.05; }
+  .birthday-experience .memory-tag { font-size: 7px; margin: 16px 3px 8px; }
+  .birthday-experience .memory-caption { font-size: 14px; }
+  .birthday-experience .album-footnote { margin-top: 15px; font-size: 10px; gap: 6px; align-items: center; }
+  .birthday-experience .gifts-section .section-heading { margin-bottom: 24px; }
+  .birthday-experience .gifts-grid { grid-template-columns: 1fr; gap: 12px; }
+  .birthday-experience .gift-card { min-height: 160px; padding: 24px 20px 20px 128px; }
+  .birthday-experience .present-illustration { position: absolute; left: 1px; top: 3px; width: 140px; height: 145px; transform: rotate(-4deg) scale(.8); }
+  .birthday-experience .gift-title { font-size: 20px; margin-top: 7px; }
+  .birthday-experience .gift-subtitle { font-size: 9px; }
+  .birthday-experience .gift-action { font-size: 9px; margin-top: 13px; padding-top: 12px; }
+  .finale-section { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding-top: 33px; padding-bottom: 20px; gap: 0; }
+  .finale-copy > .eyebrow { font-size: 8px; margin-bottom: 19px; }
+  .finale-copy > h2 { font-size: 43px; line-height: 1.5; }
+  .finale-description { font-size: 11px; line-height: 2; margin-top: 17px; }
+  .finale-copy > .button { margin-top: 22px; min-height: 46px; font-size: 11px; }
+  .finale-postscript { font-size: 13px; margin-top: 16px; }
+  .finale-keepsake { width: 100%; height: 280px; flex-shrink: 0; }
+  .letter-envelope { width: 250px; height: 170px; top: 65px; left: calc(50% - 125px); }
+  .envelope-letter { inset: -25px 17px 20px; padding: 20px; }
+  .envelope-letter > i { font-size: 20px; }
+  .envelope-seal { width: 38px; height: 38px; font-size: 22px; top: 80px; left: calc(50% - 19px); }
+  .finale-note { bottom: 6px; right: 20px; font-size: 15px; }
+}
+@media (max-height: 780px) and (min-width: 601px) {
+  .birthday-experience .site-header { height: 73px; flex-basis: 73px; }
+  .scene-navigation { min-height: 67px; flex-basis: 67px; }
+  .birthday-experience .wish-inner { padding-top: 12px; padding-bottom: 16px; }
+  .birthday-experience .birthday-title { font-size: 55px; }
+  .birthday-title > span { font-size: 14px; margin-top: 10px; }
+  .birthday-experience .wish-inner > .eyebrow { margin-bottom: 10px; }
+  .birthday-experience .cake-button { height: 245px; }
+  .birthday-experience .wish-description { font-size: 10px; margin-top: 10px; }
+  .birthday-experience .candle-hint { margin-top: 14px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .birthday-experience .birthday-title { font-size: 41px; }
+  .birthday-experience .wish-inner > .eyebrow { font-size: 5px; }
+  .birthday-experience .cake-button { height: 225px; }
+  .scene-steps { gap: 12px; }
+  .birthday-experience .preview-customize { font-size: 7px; }
+  .birthday-experience .footer-message { font-size: 7px; }
+  .birthday-experience .gift-card { padding-left: 112px; }
+  .birthday-experience .present-illustration { left: -7px; transform: rotate(-4deg) scale(.72); }
+  .birthday-experience .gift-title { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-enter { animation: none; } }

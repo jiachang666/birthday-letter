@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080813" />
+    <meta name="description" content="把照片、回忆和没说完的话，装进一份可以慢慢拆开的生日礼物。" />
+    <title>给贺咏诗 · 一份生日来信</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <script src="content.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="journey.js" defer></script>
+    <script src="cake.js" defer></script>
+  </head>
+  <body class="birthday-experience is-candle-scene">
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.2 5.8a5.3 5.3 0 0 0-7.5 0l-.7.7-.7-.7a5.3 5.3 0 0 0-7.5 7.5L12 21l8.2-7.7a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 32 32"><path d="M16 2c0 10-4 14-14 14 10 0 14 4 14 14 0-10 4-14 14-14C20 16 16 12 16 2Z"/></symbol>
+      <symbol id="icon-flower" viewBox="0 0 64 64"><g fill="currentColor"><ellipse cx="32" cy="15" rx="7" ry="13"/><ellipse cx="32" cy="49" rx="7" ry="13"/><ellipse cx="15" cy="32" rx="13" ry="7"/><ellipse cx="49" cy="32" rx="13" ry="7"/><ellipse cx="20" cy="20" rx="7" ry="13" transform="rotate(-45 20 20)"/><ellipse cx="44" cy="44" rx="7" ry="13" transform="rotate(-45 44 44)"/><ellipse cx="44" cy="20" rx="7" ry="13" transform="rotate(45 44 20)"/><ellipse cx="20" cy="44" rx="7" ry="13" transform="rotate(45 20 44)"/></g><circle cx="32" cy="32" r="9" fill="#f8f5ee"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="16" rx="3.5" ry="3"/></symbol>
+      <symbol id="icon-gift" viewBox="0 0 40 40"><path d="M7 18h26v17H7zM4 12h32v7H4zM20 12v23M20 12c-13 1-13-12-5-8 3 2 5 8 5 8Zm0 0c13 1 13-12 5-8-3 2-5 8-5 8Z"/></symbol>
+      <symbol id="icon-envelope" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    </svg>
+
+    <header class="site-header shell">
+      <a class="brand" href="#home" aria-label="回到生日开场">
+        <svg class="brand-flower" aria-hidden="true"><use href="#icon-flower"/></svg>
+        <span>给贺咏诗<small>A LITTLE BIRTHDAY LETTER</small></span>
+      </a>
+      <div class="journey-heading"><span id="scene-chapter">第一幕 · 许一个愿望</span><small>AN UNHURRIED LITTLE SURPRISE</small></div>
+      <button class="music-toggle" id="music-toggle" aria-pressed="false" type="button">
+        <svg aria-hidden="true"><use href="#icon-music"/></svg><span>听一点音乐</span><i class="music-indicator"></i>
+      </button>
+    </header>
+
+    <main id="birthday-journey">
+      <div class="scene-stage" id="scene-stage">
+      <section class="wish-section scene-panel" id="wish" data-scene="0" aria-labelledby="wish-title">
+        <div class="candle-stars" aria-hidden="true"></div>
+        <div class="shell wish-inner">
+          <p class="eyebrow">TONIGHT, THE WORLD IS A LITTLE SOFTER</p>
+          <h1 id="wish-title" class="birthday-title">Happy Birthday<span>贺咏诗，生日快乐</span></h1>
+          <p class="wish-description" id="wish-description">先闭上眼睛，许一个只属于你的愿望。<br />然后轻轻吹灭蜡烛，我们就出发。</p>
+          <button class="cake-button" id="blow-candle" type="button" aria-label="点一下吹灭蜡烛，开启生日惊喜">
+            <canvas id="cake-particles" width="1000" height="700" aria-hidden="true"></canvas>
+            <span class="cake-fallback"><span class="flame"></span><span class="candle"></span><span class="cake-top"></span><span class="cake-body"><i></i><i></i><i></i><i></i><i></i></span><span class="cake-plate"></span><span class="cake-shadow"></span></span>
+          </button>
+          <div class="blow-controls" id="blow-controls"><button class="microphone-button" id="enable-blow" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span>开启麦克风，吹灭蜡烛</span></button><span class="blow-alternative">也可以直接点一下蛋糕</span></div>
+          <div class="microphone-feedback" id="microphone-feedback" hidden><span id="microphone-status" role="status">正在准备麦克风……</span><div class="blow-meter" role="progressbar" aria-label="吹气强度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="blow-meter-fill"></span></div><button class="text-button" id="stop-blow" type="button">不用麦克风，点一下就好</button></div>
+          <p class="candle-hint" id="candle-hint">不着急，今天的惊喜会一份一份打开。</p>
+          <div class="wish-result" id="wish-result" hidden><p class="handwriting">生日快乐，<span data-nickname>贺咏诗</span>。</p><p>愿望收到啦。下一幕，还有一份心意等着你。</p><button class="button button-primary" id="cake-continue" type="button">拆开今天的惊喜 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        </div>
+      </section>
+      <section class="hero shell scene-panel" id="home" data-scene="1" hidden aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> A DAY AS LOVELY AS YOU</p>
+          <h1 id="hero-title">今天的主角，<br />是<span class="hero-you">你<svg aria-hidden="true" viewBox="0 0 240 22"><path d="M4 15C65 2 160 1 235 9M16 21c78-8 137-9 198-8"/></svg></span><span class="title-period">。</span></h1>
+          <p class="hero-description">攒了一些照片，和好多想对你说的话。<br />把它们装在这里，送给今天的你。</p>
+          <button class="button button-primary" id="open-letter" type="button"><svg aria-hidden="true"><use href="#icon-envelope"/></svg>拆开你的生日来信<svg class="button-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <p class="hero-postscript">不用着急，我们一页一页慢慢看。<span class="little-heart">♡</span></p>
+          <div class="hero-bottom"><span class="edition">A SMALL GIFT, WITH A LOT OF LOVE.</span><a href="#moments" class="scroll-hint">继续翻开我们的故事 <span>→</span></a></div>
+        </div>
+        <div class="hero-collage" aria-label="生日照片手账">
+          <div class="collage-loop" aria-hidden="true"></div>
+          <span class="handwriting collage-note">最好的风景，是和你一起。</span>
+          <button class="polaroid hero-photo" type="button" data-open-photo="0" aria-label="打开相册里的照片"><span class="tape tape-top" aria-hidden="true"></span><img src="assets/store-memory.jpg" data-photo="0" alt="在便利店货架间回头看向镜头的女孩" width="1000" height="750" fetchpriority="high" /><span class="photo-caption handwriting">那天的你，连挑零食都很可爱。</span><span class="photo-index">01 / OUR LITTLE MOMENTS</span></button>
+          <button class="polaroid small-photo" type="button" data-open-photo="2" aria-label="打开合照"><img src="assets/together-sunlight.jpg" data-photo="2" alt="两人坐在彩色柱子旁的合照" width="1000" height="750" /><span class="photo-caption handwriting">和你并肩的样子，想多看几遍。</span></button>
+          <svg class="collage-flower" aria-hidden="true"><use href="#icon-flower"/></svg>
+          <span class="round-stamp" aria-hidden="true">YOU MAKE<br /><b>ordinary</b><br />DAYS SPECIAL</span>
+          <svg class="collage-spark" aria-hidden="true"><use href="#icon-spark"/></svg>
+          <button id="secret-heart" class="secret-heart" type="button" aria-label="发现一颗藏起来的爱心"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+        </div>
+      </section>
+
+
+      <section class="moments-section shell section-space scene-panel" id="moments" data-scene="2" hidden aria-labelledby="moments-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / THE DAYS WE KEEP</p><h2 id="moments-title">一些平凡日子，<br />因为你变得<span class="text-accent">闪闪发光。</span></h2></div><div class="section-aside"><p>照片会替我们记得，<br />那些不想忘记的小瞬间。</p><span>点开一张，照片和故事一起展开 ↗</span></div></div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <p class="album-footnote"><svg aria-hidden="true"><use href="#icon-heart"/></svg><span id="memory-progress">4 张照片，4 段想和你分享的小故事。</span></p>
+      </section>
+
+
+      <section class="gifts-section shell section-space scene-panel" id="gifts" data-scene="3" hidden aria-labelledby="gifts-title">
+        <div class="section-heading"><div><p class="eyebrow">04 / JUST BECAUSE IT’S YOU</p><h2 id="gifts-title">接下来，<br />亲手拆开<span class="text-accent">你的礼物。</span></h2></div><div class="section-aside"><p>这里的每一份，都只属于你。<br />点一点礼盒，看看藏着什么。</p></div></div>
+        <div class="gifts-grid">
+          <button class="gift-card gift-pink" data-gift="0" type="button"><span class="gift-number">GIFT No. 01</span><span class="gift-illustration present-illustration" aria-hidden="true"><span class="present-shadow"></span><span class="present-body"><i></i></span><span class="present-lid"><i></i><b class="bow-left"></b><b class="bow-right"></b></span><span class="present-tag">for you</span></span><span class="gift-action">拆开这份礼物 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></button>
+          <button class="gift-card gift-green" data-gift="1" type="button"><span class="gift-number">GIFT No. 02</span><span class="gift-illustration present-illustration" aria-hidden="true"><span class="present-shadow"></span><span class="present-body"><i></i></span><span class="present-lid"><i></i><b class="bow-left"></b><b class="bow-right"></b></span><span class="present-tag">for you</span></span><span class="gift-action">拆开这份礼物 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></button>
+          <button class="gift-card gift-yellow" data-gift="2" type="button"><span class="gift-number">GIFT No. 03</span><span class="gift-illustration present-illustration" aria-hidden="true"><span class="present-shadow"></span><span class="present-body"><i></i></span><span class="present-lid"><i></i><b class="bow-left"></b><b class="bow-right"></b></span><span class="present-tag">for you</span></span><span class="gift-action">拆开这份礼物 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></button>
+        </div>
+      </section>
+
+
+
+<section class="finale-section shell scene-panel" id="finale" data-scene="4" aria-labelledby="finale-title" hidden>
+        <div class="finale-copy"><p class="eyebrow">05 / TO ALL OUR TOMORROWS</p><h2 id="finale-title">故事还很长，<br />我们<span class="text-accent">慢慢写。</span></h2><p class="finale-description">照片会越来越多，生日也会一年一年地过。<br />但有些话，今天就想认真告诉你。</p><button class="button button-primary" id="read-final-letter" type="button">拆开最后一封信 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button><p class="handwriting finale-postscript">愿你永远有做自己的底气。</p></div>
+        <div class="finale-keepsake"><button class="letter-envelope" data-read-final-letter type="button" aria-label="打开最后一封信"><span class="envelope-letter">To 贺咏诗,<br /><i>From 杜家昌</i><svg aria-hidden="true"><use href="#icon-heart"/></svg></span><span class="envelope-front" aria-hidden="true"></span><span class="envelope-seal" aria-hidden="true">♡</span></button><span class="handwriting finale-note">未完待续的，是我们。</span></div>
+      </section>
+      </div>
+      <nav class="scene-navigation shell" aria-label="生日故事进度"><button class="scene-back" id="scene-back" type="button" disabled><span>←</span> 上一幕</button><div class="scene-steps" id="scene-steps" aria-label="故事章节"></div><button class="scene-next" id="scene-next" type="button" disabled><span id="scene-next-label">先许一个愿望</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></nav>
+      <footer class="site-footer shell"><div><span class="footer-message">一幕一幕，都是为你准备的。</span><span class="footer-signature">WITH LOVE, EVERY STEP OF THE WAY</span></div><button class="preview-customize" id="customize-open" type="button"><span class="demo-dot"></span>预览设置 · 调整照片和文字 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></footer>
+    </main>
+
+    <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close-dialog type="button" aria-label="关闭来信"><svg aria-hidden="true"><use href="#icon-close"/></svg></button><div class="letter-paper"><span class="letter-eyebrow">A LETTER, JUST FOR YOU</span><svg class="letter-flower" aria-hidden="true"><use href="#icon-flower"/></svg><h2 id="letter-title">致<span data-nickname>贺咏诗</span>：</h2><div class="letter-body" id="letter-body"></div><div class="letter-signature"><span>一直站在你这边的</span><strong data-signer>杜家昌</strong><small>在这个属于你的日子</small></div><button class="letter-continue text-button" id="letter-continue" type="button">把信收好，继续看看 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></div></dialog>
+
+    <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title"><button class="dialog-close" data-close-dialog type="button" aria-label="关闭照片"><svg aria-hidden="true"><use href="#icon-close"/></svg></button><div class="photo-dialog-layout"><img id="photo-full" src="assets/store-memory.jpg" alt="" /><div class="photo-story"><span class="eyebrow" id="photo-date"></span><h2 id="photo-title"></h2><p id="photo-story"></p><div class="photo-controls"><button id="photo-previous" type="button" aria-label="上一张照片">←</button><span id="photo-counter"></span><button id="photo-next" type="button" aria-label="下一张照片">→</button></div></div></div></dialog>
+
+    <dialog class="gift-dialog" id="gift-dialog" aria-labelledby="gift-dialog-title"><button class="dialog-close" data-close-dialog type="button" aria-label="关闭礼物"><svg aria-hidden="true"><use href="#icon-close"/></svg></button><p class="eyebrow" id="gift-dialog-eyebrow">A LITTLE SOMETHING FOR YOU</p><img class="gift-dialog-photo" id="gift-dialog-photo" alt="" hidden /><svg class="gift-dialog-flower" aria-hidden="true"><use href="#icon-flower"/></svg><h2 id="gift-dialog-title"></h2><div id="gift-dialog-body"></div><span class="gift-dialog-end">只此一份，专属于你。♡</span></dialog>
+
+    <dialog class="customize-dialog" id="customize-dialog" aria-labelledby="customize-title"><button class="dialog-close" data-close-dialog type="button" aria-label="关闭预览设置"><svg aria-hidden="true"><use href="#icon-close"/></svg></button><p class="eyebrow">MAKE IT A LITTLE MORE YOU</p><h2 id="customize-title">试着换成你们的故事。</h2><p class="customize-intro">这里可以临时换称呼、照片和信件内容；照片不会上传，刷新后会回到当前页面内容。</p><form id="customize-form"><div class="form-two-columns"><label>平时怎么叫你<input id="nickname-input" name="nickname" maxlength="20" placeholder="例如：贺咏诗" /></label><label>信末的署名<input id="signer-input" name="signer" maxlength="20" placeholder="例如：一直陪你的杜家昌" /></label></div><label>选几张你们的照片<span class="file-hint">最多 4 张，会替换相册图片和封面拼贴</span><input id="photos-input" type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple /></label><label>给你的信<textarea id="letter-input" name="letter" rows="6" maxlength="6000"></textarea></label><p class="form-message" id="form-message" role="status"></p><button class="button button-primary" type="submit">看看我们的版本 <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></form></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+    <noscript><p class="noscript-message">这份生日礼物需要开启浏览器的 JavaScript，才能拆信、查看照片和许愿。</p></noscript>
+  </body>
+</html>

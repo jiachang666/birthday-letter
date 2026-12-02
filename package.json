@@ -1,0 +1,9 @@
+{
+  "name": "a-little-birthday-letter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一份可以慢慢拆开的生日来信，照片、回忆和小小惊喜。",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
